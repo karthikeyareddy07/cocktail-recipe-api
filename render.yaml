@@ -1,0 +1,21 @@
+# Render service configuration for automatic deploys
+# Replace placeholder values in `envVars` via the Render dashboard or CI secrets.
+services:
+  - type: web
+    name: cocktail-recipe-api
+    env: node
+    # buildCommand: optional; Render runs 'npm install' by default for Node
+    buildCommand: npm install
+    startCommand: npm start
+    # Expose PORT from Render; the app already uses process.env.PORT
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: ""
+      - key: MONGODB_URI
+        value: ""  # set your MongoDB connection string in Render dashboard
+      - key: JWT_SECRET
+        value: ""  # set your JWT secret in Render dashboard
+      - key: CLOUDINARY_URL
+        value: ""  # set Cloudinary credentials if used
