@@ -21,8 +21,8 @@ Express API for managing cocktail recipes with:
    PORT=5000
    MONGODB_URI=mongodb://127.0.0.1:27017/cocktail_recipes
    JWT_SECRET=replace_with_a_long_random_secret
-   CLOUDINARY_CLOUD_NAME=dooi0ftkt
-   CLOUDINARY_API_KEY=555336972161739
+   CLOUDINARY_CLOUD_NAME=replace_with_your_cloud_name
+   CLOUDINARY_API_KEY=replace_with_your_api_key
    CLOUDINARY_API_SECRET=replace_with_your_cloudinary_api_secret
    ```
 
@@ -53,6 +53,6 @@ Express API for managing cocktail recipes with:
 
 Cocktail create and update requests use `multipart/form-data` with an optional `image` file field.
 
-## Security Note
+## Security
 
-Keep `.env` private. If a Cloudinary API secret has been shared in screenshots or chat, rotate that key in Cloudinary before using the app in production.
+Keep `.env` private and rotate any credential that has been shared outside your deployment environment.

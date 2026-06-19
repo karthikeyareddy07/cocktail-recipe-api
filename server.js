@@ -1,10 +1,11 @@
 require("dotenv").config();
 
+const path = require("path");
 const express = require("express");
 const cors = require("cors");
-const connectDB = require("./src/config/db");
-const authRoutes = require("./src/routes/authRoutes");
-const cocktailRoutes = require("./src/routes/cocktailRoutes");
+const connectDB = require(path.join(__dirname, "src", "config", "db"));
+const authRoutes = require(path.join(__dirname, "src", "routes", "authRoutes"));
+const cocktailRoutes = require(path.join(__dirname, "src", "routes", "cocktailRoutes"));
 
 const PORT = process.env.PORT || 5000;
 const app = express();
